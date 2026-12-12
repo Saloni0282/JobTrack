@@ -1,16 +1,131 @@
-# React + Vite
+# JobTrack – Job Application Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A full-stack MERN application to manage and track job applications in one place.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add new job applications.
+- View all saved applications.
+- Edit existing application details.
+- Delete applications with a custom confirmation modal.
+- Search applications by company name or job title.
+- Filter applications by status.
+- Dashboard statistics for total applications, applied, interviews, selected and rejected.
+- Store application data in MongoDB.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend**
+- React.js
+- Vite
+- Axios
+- React Router
+- CSS
 
-## Expanding the Oxlint configuration
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
+
+```text
+JobTrack/
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       └── App.jsx
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── server.js
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+- Node.js
+- npm
+- MongoDB Atlas account or MongoDB instance
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Saloni0282/JobTrack.git
+cd JobTrack
+```
+
+### 2. Backend setup
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file using the required variables from `.env.example`. Add your own MongoDB connection string and server port.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 3. Frontend setup
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env` file and configure the API URL:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/applications` | Create an application |
+| GET | `/api/applications` | Get all applications |
+| GET | `/api/applications/:id` | Get an application by ID |
+| PUT | `/api/applications/:id` | Update an application |
+| DELETE | `/api/applications/:id` | Delete an application |
+
+## Screenshots
+
+Screenshots of the dashboard, add/edit form and delete confirmation will be added here.
+
+## Code0 AI-Assisted Development
+
+This section will document 3–5 actual development activities completed using the Code0 VS Code extension, including the task, assistance received, independent verification and outcome.
+
+## Limitations
+
+- The current application does not include user authentication.
+- Application data is stored in the configured MongoDB database.
+- The application is intended as a job application tracking tool.
+
+## Author
+
+Saloni Kumari
+
+GitHub: https://github.com/Saloni0282
