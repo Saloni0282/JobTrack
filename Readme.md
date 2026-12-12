@@ -110,13 +110,69 @@ Open the local URL shown by Vite in your browser.
 | PUT | `/api/applications/:id` | Update an application |
 | DELETE | `/api/applications/:id` | Delete an application |
 
+## API Testing
+
+The backend APIs were tested independently using Postman.
+
+| Test | Expected Result | Verified Result |
+|---|---|---|
+| Create application with valid data | 201 Created | Passed |
+| Get all applications | 200 OK | Passed |
+| Get application by ID | 200 OK | Passed |
+| Update application | 200 OK | Passed |
+| Delete application | 200 OK | Passed |
+| Invalid application ID | 400 Bad Request | Passed |
+| Invalid MongoDB operator payload | 400 Bad Request | Passed |
+
+The frontend was also tested for adding, editing, deleting, searching and filtering job applications.
+
 ## Screenshots
 
-Screenshots of the dashboard, add/edit form and delete confirmation will be added here.
+### Dashboard
+![JobTrack Dashboard](docs/screenshots/dashboard.png)
+
+### Add Application
+![Add Application](docs/screenshots/add-application.png)
+
+### Edit Application
+![Edit Application](docs/screenshots/edit-application.png)
+
+### Delete Confirmation
+![Delete Confirmation](docs/screenshots/delete-confirmation.png)
 
 ## Code0 AI-Assisted Development
 
-This section will document 3–5 actual development activities completed using the Code0 VS Code extension, including the task, assistance received, independent verification and outcome.
+I used the Code0 VS Code extension during development to review and improve the backend implementation.
+
+### Development Activities
+
+**1. Centralized Error Handling**
+- **Task:** Create centralized error-handling middleware.
+- **Code0 assistance:** Helped implement consistent API error responses and improve server-side error handling.
+- **Independent verification:** Tested API error responses and checked server console logs.
+- **Outcome:** Added reusable error-handling middleware.
+
+**2. MongoDB ObjectId Validation**
+- **Task:** Validate application IDs before database operations.
+- **Code0 assistance:** Helped create middleware to validate MongoDB ObjectIds.
+- **Independent verification:** Tested an invalid ID using Postman and confirmed that the API returned `400 Bad Request`.
+- **Outcome:** Invalid IDs are rejected before database queries.
+
+**3. Request Body Validation and Security**
+- **Task:** Improve request body validation and reject unsafe payloads.
+- **Code0 assistance:** Helped implement field allowlisting and reject array payloads and MongoDB operator keys.
+- **Independent verification:** Tested an invalid `$inc` payload and confirmed that the API returned `400 Bad Request`. Tested a valid application payload and received `201 Created`.
+- **Outcome:** Improved API input validation and reduced the risk of unsafe database updates.
+
+**4. Controller and API Improvements**
+- **Task:** Review and improve the job application controller and API routes.
+- **Code0 assistance:** Helped improve validation and error responses across CRUD operations.
+- **Independent verification:** Tested Create, Read, Update and Delete operations using Postman.
+- **Outcome:** Improved backend reliability and API response consistency.
+
+### My Experience with Code0
+
+Code0 helped me review implementation approaches and improve backend code. I independently reviewed the generated changes, ran the application, tested API endpoints using Postman and verified the results.
 
 ## Limitations
 
