@@ -1,4 +1,3 @@
-
 const express = require("express");
 
 const router = express.Router();
@@ -11,6 +10,8 @@ const {
     deleteApplication
 } = require("../controllers/jobApplicationController");
 
+const validateObjectId = require("../middleware/validateObjectId");
+
 // Create and fetch all applications
 router.route("/")
     .post(createApplication)
@@ -18,8 +19,8 @@ router.route("/")
 
 // Fetch, update and delete by ID
 router.route("/:id")
-    .get(getApplicationById)
-    .put(updateApplication)
-    .delete(deleteApplication);
+    .get(validateObjectId, getApplicationById)
+    .put(validateObjectId, updateApplication)
+    .delete(validateObjectId, deleteApplication);
 
 module.exports = router;
